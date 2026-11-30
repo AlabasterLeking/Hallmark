@@ -9,6 +9,9 @@
     "RecipeManagerMixin",
     "ResultSlotMixin"
   ],
+  "client": [
+    "ItemRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
