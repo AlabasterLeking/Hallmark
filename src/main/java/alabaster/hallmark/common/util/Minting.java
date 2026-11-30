@@ -1,13 +1,25 @@
 package alabaster.hallmark.common.util;
 
+import alabaster.hallmark.Hallmark;
 import alabaster.hallmark.common.item.StampItem;
 import alabaster.hallmark.common.item.component.MintedData;
 import alabaster.hallmark.common.item.component.StampData;
 import alabaster.hallmark.common.registry.HallmarkModComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 
 public final class Minting {
+    public static final TagKey<RecipeType<?>> PRESERVES_MINT = TagKey.create(Registries.RECIPE_TYPE, ResourceLocation.fromNamespaceAndPath(Hallmark.MODID, "preserves_mint"));
+
     private Minting() {
+    }
+
+    public static boolean preservesMint(RecipeType<?> type) {
+        return BuiltInRegistries.RECIPE_TYPE.wrapAsHolder(type).is(PRESERVES_MINT);
     }
 
     public static boolean canMint(ItemStack input, ItemStack stamp) {
